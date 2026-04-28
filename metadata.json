@@ -11,9 +11,9 @@
         "Name[es]": "apheiros"
       }
     ],
-    "Description": "A plasmoid that aims to give you the easy way to enable a loopback in your sdk",
-    "Description[en]": "A plasmoid that aims to give you the easy way to enable a loopback in your sdk",
-    "Description[es]": "Un plasmoid que apunta a darte la forma fácil de habilitar un loopback en tu sdk",
+    "Description": "A tiny plasmoid that aims to give you the easy way to enable a loopback in your sdk",
+    "Description[en]": "A tiny plasmoid that aims to give you the easy way to enable a loopback in your sdk",
+    "Description[es]": "Un pequeño plasmoid que apunta a darte la forma fácil de habilitar un loopback en tu sdk",
     "EnabledByDefault": true,
     "FormFactors": [
       "desktop",
@@ -25,7 +25,7 @@
     "Name": "miclbk",
     "Name[en]": "miclbk",
     "Name[es]": "miclbk",
-    "Version": "0.0.1"
+    "Version": "0.1.0"
   },
   "X-Plasma-API-Minimum-Version": "6.0",
   "X-Plasma-Provides": []

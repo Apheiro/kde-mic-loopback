@@ -6,11 +6,6 @@ import org.kde.plasma.components as PlasmaComponents
 Item {
     id: fullRep
     required property var rootRef 
-    // required property bool isActive
-    // required property var toggleLoopbackFn
-    // required property var setVolumeFn
-    // required property double micVolume
-
 
     Layout.minimumWidth: 200
     Layout.minimumHeight: 150
