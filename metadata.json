@@ -1,0 +1,32 @@
+{
+  "KPackageStructure": "Plasma/Applet",
+  "KPlugin": {
+    "Icon": "audio-input-microphone",
+    "Category": "Audio",
+    "Authors": [
+      {
+        "Email": "eyentuyon@gmail.com",
+        "Name": "apheiros",
+        "Name[en]": "apheiros",
+        "Name[es]": "apheiros"
+      }
+    ],
+    "Description": "A plasmoid that aims to give you the easy way to enable a loopback in your sdk",
+    "Description[en]": "A plasmoid that aims to give you the easy way to enable a loopback in your sdk",
+    "Description[es]": "Un plasmoid que apunta a darte la forma fácil de habilitar un loopback en tu sdk",
+    "EnabledByDefault": true,
+    "FormFactors": [
+      "desktop",
+      "tablet",
+      "handset"
+    ],
+    "Id": "org.kde.miclbk",
+    "License": "MIT",
+    "Name": "miclbk",
+    "Name[en]": "miclbk",
+    "Name[es]": "miclbk",
+    "Version": "0.0.1"
+  },
+  "X-Plasma-API-Minimum-Version": "6.0",
+  "X-Plasma-Provides": []
+}

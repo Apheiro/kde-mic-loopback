@@ -1,0 +1,7 @@
+<kcfg>
+  <group name="General">
+    <entry name="exampleOption" type="Bool">
+      <default>true</default>
+    </entry>
+  </group>
+</kcfg>
