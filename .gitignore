@@ -9,3 +9,5 @@ build/
 # OS-specific
 .DS_Store
 
+openspec/
+.codex

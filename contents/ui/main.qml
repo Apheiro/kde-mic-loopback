@@ -7,11 +7,12 @@ PlasmoidItem {
     id: root
     property bool isActive: false
     property real micVolume: 1
+    property real delayMs: 0
+    property int bufferLatency: 0
     property string scriptPath: Qt.resolvedUrl("../scripts/mic-loopback.sh").toString().replace("file://", "")
 
     Component.onCompleted: {
         updateStatus();
-        console.log("is expanded?", expanded)
     }
 
     Plasma5Support.DataSource {
@@ -20,16 +21,18 @@ PlasmoidItem {
         connectedSources: []
         onNewData: function(sourceName, data) {
             var stdout = (data.stdout || "").trim();
+            var parsedNumber = Number(stdout);
             console.log("Received data from script:", stdout);
-            if (stdout === "active" || stdout === "on"){
+            if (sourceName.indexOf("get-volume") !== -1) {
+                if (stdout !== "" && isFinite(parsedNumber)) {
+                    root.micVolume = parsedNumber;
+                }
+            }
+            else if (stdout === "active" || stdout === "on"){
                 root.isActive = true;   
             } 
             else if (stdout === "inactive" || stdout === "off"){
                 root.isActive = false;
-            } 
-            else if (!isNaN(parseInt(stdout))) {
-                console.log("-------------------------->", stdout);
-                root.micVolume = stdout;
             }   
             executable.disconnectSource(sourceName);
         }
@@ -44,14 +47,35 @@ PlasmoidItem {
         execScript("get-volume");
     }
 
+    function formatLoopbackArgs() {
+        return root.delayMs + " " + root.bufferLatency;
+    }
+
     function toggleLoopback() {
-        execScript("toggle");
+        if (root.isActive) {
+            execScript("toggle");
+        } else {
+            execScript("toggle " + root.formatLoopbackArgs());
+        }
     }
 
     function setVolume(volume) {
         execScript("set-volume " + volume)
     }
 
+    function reapplyDelay() {
+        if (root.isActive) {
+            execScript("restart " + root.formatLoopbackArgs());
+        }
+    }
+
+    function reapplyBuffer() {
+        if (root.isActive) {
+            execScript("restart " + root.formatLoopbackArgs());
+        }
+    }
+
+    // preferredRepresentation:  fullRepresentation
 
     compactRepresentation: CompactRepresentation {
         rootRef: root
@@ -59,6 +83,5 @@ PlasmoidItem {
     fullRepresentation: FullRepresentation { 
         rootRef: root
     }
-    preferredRepresentation:  compactRepresentation
 
 }
